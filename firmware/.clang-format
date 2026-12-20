@@ -1,0 +1,9 @@
+BasedOnStyle: LLVM
+IndentWidth: 2
+ColumnLimit: 120
+PointerAlignment: Left # Exemplo: char* name = nullptr;
+
+# Permite funções do tipo "int getX() { return x; }" sem quebra de linha entre {}
+AllowShortFunctionsOnASingleLine: Inline
+
+SortIncludes: false # pode dar problemas para algumas bibliotecas que precisam ser inclusas em ordem

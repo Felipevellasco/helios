@@ -1,0 +1,81 @@
+# just é uma ferramenta para executar comandos no terminal independente do sistema operacional.
+# Para instalar, você pode executar os seguintes comandos:
+# Windows (PowerShell):
+# > winget install casey.just
+#
+# Linux (Bash):
+# $ sudo apt install just (Debian)
+# $ sudo pacman -S just (Arch)
+
+# Configuração para pular a atualização automática do PlatformIO
+export PLATFORMIO_OFFLINE := "1"
+
+default:
+  @just --list
+
+# Inicializa as dependências do repositório
+init:
+  pio pkg install
+  @just build db
+
+# Compila o ambiente de competição e envia para o robô
+release:
+  pio run -e release -t upload
+
+# Uso: build {target} --> [debug, release, docs, db], padrão definido em platformio.ini
+build target="main":
+  @just _build-{{target}}
+
+# Uso: upload {environment} --> [debug, release], default [debug]
+up target="debug":
+  pio run -e {{target}} -t upload
+
+# Uso: clean {target} --> [pio, docs, cache, all], default [all]
+clean target="all":
+  @just _clean-{{target}}
+
+monitor:
+  @echo "O monitor do platformio é muito limitado."
+  @echo "Considere utilizar um plugin do VS Code como o 'Serial Monitor' ou programas externos como 'tio' ou 'TeraTerm'."
+  pio device monitor
+
+format:
+  @echo "Formatando código..."
+  ./bin/format
+
+# Executa testes unitários do repositório
+test:
+  pio test
+
+#### Sub-comandos ####
+
+_build-main:
+  pio run
+
+_build-db:
+  pio run -t compiledbtc
+
+_build-docs:
+  doxygen doxyfile
+  @echo "\n\033[1;32m✔ Documentação gerada com sucesso!\033[0m"
+  @echo " -> \e]8;;file://{{justfile_directory()}}/docs/doxygen/index.html\e\\Abrir index.html no navegador\e]8;;\e\\ (Ctrl+Clique)"
+_build-debug:
+  pio run -e debug
+
+_build-release:
+  pio run -e release
+
+_clean-docs:
+  @echo "Limpando arquivos de documentação"
+  rm -rf ./docs/doxygen
+
+_clean-pio:
+  pio run -t clean
+
+_clean-cache:
+  rm -rf ./.cache 2&>/dev/null
+  @echo "Cache do clangd removido."
+
+_clean-all: _clean-cache _clean-pio _clean-docs
+  @echo "Limpando arquivos do projeto."
+

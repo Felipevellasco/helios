@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Script de automação para formatar o código do repositório.
+#
+# Somente são inclusos na formatação arquivos não ignorados pelo git.
+# Para excluir arquivos do código C++, você pode modificar o arquivo:
+# .clang-format-ignore
+
+if command -v clang-format &> /dev/null ; then
+  git ls-files -z |\
+  grep -z -E '\.(c|cpp|cxx|h|hpp)$' |\
+  xargs -0 -r clang-format -i
+else
+  echo "clang-format não foi encontrado ou não está instalado."
+  echo "Se você estiver no Windows, talvez seja necessário usar 'winget' ou adicionar o caminho do programa ao PATH."
+  exit 1
+fi

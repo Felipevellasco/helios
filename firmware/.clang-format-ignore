@@ -1,0 +1,12 @@
+# Ignora drivers da STMicroelectronics
+# Drivers/**
+
+# Ignora pastas de build/compilação
+# Debug/**
+# Release/**
+
+# Ignora também a pasta do VSCode
+.vscode/**
+
+# Para os projetos do seguidor, ignorar arquivos de matrizes de mapeamento
+**/matrix*

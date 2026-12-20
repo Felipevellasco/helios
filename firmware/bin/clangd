@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+exec ~/.platformio/packages/tool-clangd-esp/bin/clangd "$@"

@@ -1,0 +1,10 @@
+.pio
+.cache
+*.bak
+
+.vscode/*
+!.vscode/extensions.json
+
+docs/doxygen/*
+
+**/compile_commands.json
