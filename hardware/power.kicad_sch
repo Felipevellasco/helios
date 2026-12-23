@@ -2049,7 +2049,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 165.1 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -2770,7 +2770,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "66e70c02-dbac-49a7-9369-769dbe1e90a9")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR011"
 			(at 165.1 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -2830,7 +2830,7 @@
 		(instances
 			(project "helios"
 				(path "/9a50a92e-870b-402b-8fdd-038477ae16f9"
-					(reference "#PWR017")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -3026,7 +3026,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 139.7 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3175,7 +3175,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "977fd131-b8d9-4082-b6c5-b6d3c36e0698")
-		(property "Reference" "R1"
+		(property "Reference" "R2"
 			(at 152.4 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3195,7 +3195,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_Power_L38.0mm_W9.0mm_P45.72mm"
 			(at 152.4 65.278 90)
 			(hide yes)
 			(show_name no)
@@ -3237,7 +3237,7 @@
 		(instances
 			(project "helios"
 				(path "/9a50a92e-870b-402b-8fdd-038477ae16f9"
-					(reference "R1")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -3807,7 +3807,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e68d8ec7-f786-4cf7-80b0-8203b8f6f36f")
-		(property "Reference" "R2"
+		(property "Reference" "R1"
 			(at 142.24 119.3799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3871,7 +3871,7 @@
 		(instances
 			(project "helios"
 				(path "/9a50a92e-870b-402b-8fdd-038477ae16f9"
-					(reference "R2")
+					(reference "R1")
 					(unit 1)
 				)
 			)
