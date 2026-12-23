@@ -234,7 +234,7 @@
       "no_connect_dangling": "warning",
       "pin_not_connected": "error",
       "pin_not_driven": "error",
-      "pin_to_pin": "warning",
+      "pin_to_pin": "error",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
       "same_local_global_power": "warning",
@@ -433,9 +433,14 @@
         "filename": "esp32.kicad_sch",
         "name": "esp32",
         "uuid": "ea49b419-f719-4e28-8d8e-5d16f8a81614"
+      },
+      {
+        "filename": "power.kicad_sch",
+        "name": "power",
+        "uuid": "9a50a92e-870b-402b-8fdd-038477ae16f9"
       }
     ],
-    "used_designators": "#PWR1-3,U1",
+    "used_designators": "#PWR1-17,C1-3,D1-2,F1,R1-3,U1-4",
     "variants": []
   },
   "sheets": [
@@ -446,6 +451,14 @@
     [
       "ea49b419-f719-4e28-8d8e-5d16f8a81614",
       "esp32"
+    ],
+    [
+      "9a50a92e-870b-402b-8fdd-038477ae16f9",
+      "power"
+    ],
+    [
+      "8743e39c-7eab-4932-9889-951aefb6b4cd",
+      "ESP32"
     ]
   ],
   "text_variables": {},

@@ -1217,6 +1217,50 @@
 		)
 		(uuid "c57f2083-22ae-412a-99ea-36cece578232")
 	)
+	(hierarchical_label "BMS_TX"
+		(shape output)
+		(at 215.9 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3572c81a-81b0-4b94-9baf-950b424be4a9")
+	)
+	(hierarchical_label "CTRL-TX"
+		(shape output)
+		(at 215.9 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "89a4b2be-f10f-45c6-83e1-e190fe7f8515")
+	)
+	(hierarchical_label "CTRL-RX"
+		(shape input)
+		(at 215.9 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e911763a-070b-4717-998a-79c71a881c99")
+	)
+	(hierarchical_label "BMS-RX"
+		(shape input)
+		(at 215.9 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fd398cee-88c6-40ca-a402-f77f9e8fcfa7")
+	)
 	(symbol
 		(lib_id "power:+5V")
 		(at 148.59 66.04 0)
@@ -1228,7 +1272,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0e1080a6-9b2f-42d1-ab62-7505353746e7")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR01"
 			(at 148.59 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -1287,8 +1331,14 @@
 		)
 		(instances
 			(project "helios"
+				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+			(project "helios"
 				(path "/ea49b419-f719-4e28-8d8e-5d16f8a81614"
-					(reference "#PWR02")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -1305,7 +1355,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e249bce-cc3d-4cf9-afb9-77d4b1a1462d")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR03"
 			(at 151.13 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -1364,8 +1414,14 @@
 		)
 		(instances
 			(project "helios"
+				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+			(project "helios"
 				(path "/ea49b419-f719-4e28-8d8e-5d16f8a81614"
-					(reference "#PWR01")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -1554,6 +1610,12 @@
 		)
 		(instances
 			(project "helios"
+				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+			(project "helios"
 				(path "/ea49b419-f719-4e28-8d8e-5d16f8a81614"
 					(reference "U1")
 					(unit 1)
@@ -1573,7 +1635,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8811b0ce-40c3-4229-b0f6-33504bd032be")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR02"
 			(at 148.59 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -1632,16 +1694,17 @@
 		)
 		(instances
 			(project "helios"
-				(path "/ea49b419-f719-4e28-8d8e-5d16f8a81614"
-					(reference "#PWR03")
+				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
-		)
-	)
-	(sheet_instances
-		(path "/"
-			(page "2")
+			(project "helios"
+				(path "/ea49b419-f719-4e28-8d8e-5d16f8a81614"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
 		)
 	)
 )
