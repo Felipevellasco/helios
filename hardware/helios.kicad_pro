@@ -304,7 +304,7 @@
     "annotate_start_num": 0,
     "annotation": {
       "method": 0,
-      "sort_order": 0
+      "sort_order": 1
     },
     "bom_export_filename": "${PROJECTNAME}.csv",
     "bom_fmt_presets": [],
@@ -430,17 +430,12 @@
         "uuid": "88de0d9d-7f2e-43bc-b934-7ab60692b40f"
       },
       {
-        "filename": "esp32.kicad_sch",
-        "name": "esp32",
-        "uuid": "ea49b419-f719-4e28-8d8e-5d16f8a81614"
-      },
-      {
         "filename": "power.kicad_sch",
         "name": "power",
         "uuid": "9a50a92e-870b-402b-8fdd-038477ae16f9"
       }
     ],
-    "used_designators": "#PWR1-25,C1-7,D1-2,F1,R1-5,U1-4",
+    "used_designators": "#PWR1-31,C1-7,D1-2,F1,J1-4,R1-7,U1-5",
     "variants": []
   },
   "sheets": [
@@ -449,16 +444,16 @@
       "helios"
     ],
     [
-      "ea49b419-f719-4e28-8d8e-5d16f8a81614",
-      "esp32"
-    ],
-    [
       "9a50a92e-870b-402b-8fdd-038477ae16f9",
       "power"
     ],
     [
       "8743e39c-7eab-4932-9889-951aefb6b4cd",
       "ESP32"
+    ],
+    [
+      "e2341e95-16e1-4205-8cc9-814a32a8c107",
+      "COMMS"
     ]
   ],
   "text_variables": {},

@@ -1879,16 +1879,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 114.3) (xy 130.81 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dafe8c77-0ecb-42c5-98f4-0c37ad06749e")
-	)
-	(wire
-		(pts
 			(xy 127 101.6) (xy 130.81 101.6)
 		)
 		(stroke
@@ -1949,7 +1939,7 @@
 		)
 		(uuid "07713519-d589-4165-8f8a-a2e33445fe71")
 	)
-	(hierarchical_label "BMS_SELECT1"
+	(hierarchical_label "SW_{1}"
 		(shape output)
 		(at 165.1 109.22 0)
 		(effects
@@ -1970,17 +1960,6 @@
 			(justify right)
 		)
 		(uuid "3342f618-ca12-4f5c-a4d9-566885f25826")
-	)
-	(hierarchical_label "BMS_TX"
-		(shape output)
-		(at 127 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3572c81a-81b0-4b94-9baf-950b424be4a9")
 	)
 	(hierarchical_label "LCD_LED"
 		(shape output)
@@ -2015,7 +1994,7 @@
 		)
 		(uuid "5a0345d6-0937-4135-b608-d7fd46c1f0e3")
 	)
-	(hierarchical_label "CTRL_TX"
+	(hierarchical_label "TX"
 		(shape output)
 		(at 165.1 93.98 0)
 		(effects
@@ -2103,7 +2082,7 @@
 		)
 		(uuid "d86a4b6e-8b23-42e8-b3f3-a259e6fbde79")
 	)
-	(hierarchical_label "CTRL_RX"
+	(hierarchical_label "RX"
 		(shape input)
 		(at 165.1 91.44 0)
 		(effects
@@ -2114,7 +2093,7 @@
 		)
 		(uuid "e911763a-070b-4717-998a-79c71a881c99")
 	)
-	(hierarchical_label "BMS_SELECT0"
+	(hierarchical_label "SW_{0}"
 		(shape output)
 		(at 165.1 106.68 0)
 		(effects
@@ -2124,17 +2103,6 @@
 			(justify left)
 		)
 		(uuid "f38f8b25-ee0c-478a-8f7d-b375bc71cfd2")
-	)
-	(hierarchical_label "BMS_RX"
-		(shape input)
-		(at 101.6 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fd398cee-88c6-40ca-a402-f77f9e8fcfa7")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -2147,7 +2115,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0e1080a6-9b2f-42d1-ab62-7505353746e7")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR015"
 			(at 127 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2207,7 +2175,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "#PWR017")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -2230,7 +2198,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e249bce-cc3d-4cf9-afb9-77d4b1a1462d")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR016"
 			(at 203.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2290,7 +2258,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "#PWR019")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -2314,7 +2282,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3d5d9e29-0c4a-4d65-929c-9ccb53d0c73f")
-		(property "Reference" "U1"
+		(property "Reference" "U3"
 			(at 146.05 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2535,7 +2503,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "U4")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -2559,7 +2527,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8811b0ce-40c3-4229-b0f6-33504bd032be")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR019"
 			(at 165.1 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -2619,7 +2587,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "#PWR018")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -2642,7 +2610,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "913e8ad9-5365-4ad2-9545-042aa64afb32")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR014"
 			(at 107.95 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2702,7 +2670,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "#PWR025")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -2726,7 +2694,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b3ddc004-bd4b-479c-9e8e-c0313f4bfc54")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR017"
 			(at 190.5 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -2786,7 +2754,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "#PWR023")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -2810,7 +2778,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c2a03a8e-6193-493a-8b82-4152ff4df4a8")
-		(property "Reference" "C4"
+		(property "Reference" "C5"
 			(at 207.01 80.3909 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2898,7 +2866,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d79d2a19-3fbc-4861-98ca-3f652b7a5ef3")
-		(property "Reference" "C6"
+		(property "Reference" "C4"
 			(at 194.31 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2962,7 +2930,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "C7")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -2986,7 +2954,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dccac867-67f5-490c-9685-64d1d37ddebc")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR018"
 			(at 203.2 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -3046,7 +3014,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "#PWR021")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -3134,7 +3102,7 @@
 		(instances
 			(project "helios"
 				(path "/88de0d9d-7f2e-43bc-b934-7ab60692b40f/8743e39c-7eab-4932-9889-951aefb6b4cd"
-					(reference "R5")
+					(reference "R4")
 					(unit 1)
 				)
 			)
