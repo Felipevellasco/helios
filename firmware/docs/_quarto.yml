@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: .website
+
+filters:
+  - diagram-zoom
+
+website:
+  title: "Projeto Helios"
+  repo-url: https://github.com/Felipevellasco/helios
+  repo-link-target: "_blank"
+  search: true
+  page-navigation: true
+  navbar:
+    background: dark
+    foreground: light
+    right:
+      - icon: github
+        text: "GitHub"
+        href: https://github.com/Felipevellasco/helios
+        target: _blank
+    left:
+      # - href: index.qmd
+      #   text: Visão Geral
+      - href: architecture.qmd
+        text: Arquitetura
+      # - href: maquina-estados.qmd
+      #   text: Máquina de Estados
+
+format:
+  html:
+    theme:
+      light: [cosmo, style.scss]
+      dark: [darkly, style-dark.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-depth: 3
+    lightbox: true
+    code-copy: true
+    code-line-numbers: false

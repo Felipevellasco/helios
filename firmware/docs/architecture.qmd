@@ -1,0 +1,118 @@
+---
+title: "Arquitetura do Sistema"
+---
+
+# Firmware - Projeto Helios
+
+Esta página descreve a arquitetura utilizada para o firmware do projeto Helios.
+
+## Arquitetura de alto nível
+
+```{mermaid}
+%%| label: main-architecture
+
+flowchart TB
+  subgraph Gatherer["Gatherer"]
+    uart[/"UART Driver"/]
+
+    tracer["Epever Tracer"]
+    bms["JK BMS"]
+
+    tracer <-->|"Modbus RTU"| uart
+    bms <-->|"UART RX/TX"| uart
+  end
+
+  subgraph Mediator["Mediador"]
+    PlantData[("Dados da planta")]
+    Application["Application"]
+    ISystemView{{"«interface»<br>ISystemView"}}
+
+    PlantData --> Application
+    ISystemView -->|"Comandos (Queue)"| Application
+    Application -->|"update(PlantData)"| ISystemView
+  end
+
+  subgraph RemoteViewport["Interface gráfica remota"]
+    RemoteView["RemoteView"]
+    IClientTransport{{"«interface»<br>IClientTransport"}}
+    TCPClient["Cliente TCP"]
+    wifi["WiFi"]
+    BLEClient["Cliente BLE"]
+    ble["BLE"]
+
+    RemoteView --> IClientTransport
+    IClientTransport --> TCPClient
+    TCPClient --> wifi
+
+    IClientTransport --> BLEClient
+    BLEClient --> ble
+  end
+
+  subgraph LocalViewport["Interface gráfica local"]
+    LocalView["LocalView"]
+    SPI[/"SPI Driver"/]
+
+    LocalView --> SPI
+  end
+
+  ISystemView --> LocalView
+  ISystemView --> RemoteView
+  uart -->|"updatePlantData(&PlantData)"| PlantData
+  Application -->|"updateData()"| uart
+```
+
+## Drivers de Hardware
+
+```{mermaid}
+%%| label: driver-architecture
+
+flowchart TB
+  subgraph Hardware["Hardware"]
+    epever1[/"Epever Tracer 1"/]
+    epever2[/"Epever Tracer 2"/]
+    bms1[/"JK BMS 1"/]
+    rs485[/"RS485 Converter"/]
+    bms2[/"JK BMS 2"/]
+    bms3[/"JK BMS 3"/]
+    lcd[/"Display LCD"/]
+
+    mux{{"Multiplexador"}}
+
+    uart[/"UART Driver"/]
+    spi[/"SPI Driver"/]
+
+    uartQueue(("Queue<br>UART"))
+    spiQueue(("Queue<br>SPI"))
+
+    uartQueue -->|"Consome"| uart
+    spiQueue -->|"Consome"| spi
+    uart <-->|"Seleção de canal<br>Envio de dados"| mux
+    mux <--> bms1
+    mux <--> bms2
+    mux <--> bms3
+    mux <--> rs485
+    rs485 <--> epever1
+    rs485 <--> epever2
+
+    spi <-->|"Envio de dados"| lcd
+  end
+
+  subgraph view["Interface gráfica"]
+    gui["LocalView"]
+  end
+
+  subgraph mediator["Mediador"]
+    app["Aplicação"]
+
+    sEpever["Epever Tracer<br>x2"]
+    sBms["JK BMS<br>x3"]
+  end
+
+  sEpever -->|"Request"| uartQueue
+  sBms -->|"Request"| uartQueue
+  gui -->|"Request"| spiQueue
+
+  app -->|"update()"| sEpever
+  app -->|"update()"| sBms
+```
+

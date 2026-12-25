@@ -1,0 +1,119 @@
+/*-- scss:defaults --*/
+
+$primary: #4A8CC7;
+$link-color: #6ea8fe;
+$link-hover-color: #9ec5fe;
+
+$body-bg: #151515;
+$body-color: #dee2e6;
+
+$navbar-bg: #1e2124;
+$navbar-hl: #6ea8fe;
+
+// Mermaid dark theme colors
+$mermaid-bg-color: $body-bg;
+$mermaid-node-bg-color: #1f2020;
+$mermaid-node-fg-color: #79a7d3;
+$mermaid-edge-color: #d3d3d3;
+$mermaid-fg-color: #e6e6e6;
+$mermaid-fg-color--lighter: #999999;
+$mermaid-fg-color--lightest: #2d3033;
+$mermaid-label-bg-color: #222222;
+$mermaid-label-fg-color: #e6e6e6;
+
+/*-- scss:rules --*/
+
+:root {
+  --mermaid-bg-color: #151515;
+  --mermaid-node-bg-color: #1f2020;
+  --mermaid-node-fg-color: #79a7d3;
+  --mermaid-edge-color: #d3d3d3;
+  --mermaid-fg-color: #e6e6e6;
+  --mermaid-fg-color--lighter: #999999;
+  --mermaid-fg-color--lightest: #2d3033;
+  --mermaid-label-bg-color: #222222;
+  --mermaid-label-fg-color: #e6e6e6;
+}
+
+.navbar {
+  border-bottom: 1px solid #343a40;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  min-height: 56px;
+}
+
+.navbar-brand {
+  font-size: 1.05rem;
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+.navbar-nav .nav-link {
+  font-size: 0.9rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.sidebar nav[role=doc-toc] ul > li > a.active,
+.sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
+  color: #6ea8fe;
+  border-left: 2px solid #6ea8fe;
+}
+
+// Edge label background & text (flowcharts)
+svg .edgeLabel,
+svg .edgeLabel rect,
+svg .edgeLabel p,
+svg .edgeLabel span,
+svg .edgeLabel div,
+svg .labelBkg {
+  background-color: var(--mermaid-label-bg-color) !important;
+  fill: var(--mermaid-label-bg-color) !important;
+  color: var(--mermaid-label-fg-color) !important;
+}
+
+// Class diagram arrowheads & diamonds
+svg marker path,
+svg defs marker path,
+svg [id*="classDiagram"] path,
+svg [id*="class-"] path,
+svg .extension,
+svg .composition,
+svg .dependency {
+  fill: var(--mermaid-edge-color) !important;
+  stroke: var(--mermaid-edge-color) !important;
+}
+
+// Keep hollow UML markers (inheritance triangles & aggregation diamonds) hollow
+svg [id*="extensionStart"] path,
+svg [id*="extensionEnd"] path,
+svg [id*="aggregationStart"] path,
+svg [id*="aggregationEnd"] path,
+svg .aggregation {
+  fill: var(--mermaid-bg-color) !important;
+  stroke: var(--mermaid-edge-color) !important;
+}
+
+// Sequence diagram alt/loop labels
+svg .loopText,
+svg .loopText > tspan,
+svg .labelText,
+svg .labelText > tspan {
+  fill: var(--mermaid-fg-color) !important;
+  color: var(--mermaid-fg-color) !important;
+}
+
+// Sequence & state diagram note box (removes yellow background)
+svg rect.note {
+  fill: var(--mermaid-node-bg-color) !important;
+  stroke: var(--mermaid-node-fg-color) !important;
+}
+
+// Sequence & state diagram note text (only the working selectors)
+svg .noteText,
+svg .noteText > tspan,
+svg .statediagram-note .nodeLabel,
+svg g.note foreignObject div {
+  fill: var(--mermaid-fg-color) !important;
+  color: var(--mermaid-fg-color) !important;
+}
