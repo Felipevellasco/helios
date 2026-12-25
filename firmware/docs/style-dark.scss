@@ -37,24 +37,8 @@ $mermaid-label-fg-color: #e6e6e6;
 
 .navbar {
   border-bottom: 1px solid #343a40;
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
-  min-height: 56px;
 }
 
-.navbar-brand {
-  font-size: 1.05rem;
-  padding-top: 0.15rem;
-  padding-bottom: 0.15rem;
-}
-
-.navbar-nav .nav-link {
-  font-size: 0.9rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-}
-
-.sidebar nav[role=doc-toc] ul > li > a.active,
 .sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
   color: #6ea8fe;
   border-left: 2px solid #6ea8fe;

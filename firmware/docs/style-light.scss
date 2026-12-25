@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+
+$primary: #39729E;
+$link-color: #39729E;
+$link-hover-color: #265070;
+
+$body-bg: #ffffff;
+$body-color: #212529;
+
+$navbar-bg: #ffffff;
+$navbar-fg: #212529;
+$navbar-hl: #39729E;
+
+$code-block-bg: #f8f9fa;
+
+// Mermaid
+$mermaid-bg-color: $body-bg;            // Clean white canvas
+$mermaid-edge-color: #6c757d;           // Cool muted gray arrows/lines
+$mermaid-node-bg-color: #f4f6f8;        // Very subtle cool off-white fill
+$mermaid-node-fg-color: #2f5d80;        // Muted slate-blue node border
+$mermaid-fg-color: #212529;             // Crisp dark charcoal text
+$mermaid-fg-color--lighter: #5c6670;    // Secondary/subgraph borders
+$mermaid-fg-color--lightest: #dce1e6;   // Very soft divider/cluster tint
+$mermaid-label-bg-color: #eef1f4;       // Subtle pill background for edge labels
+$mermaid-label-fg-color: #39729E;       // Tiny pop of site blue on edge labels
+
+/*-- scss:rules --*/
+
+// Slimmer navbar matching quarto.org
+.navbar {
+  border-bottom: 1px solid #dee2e6;
+}
+
+// Active link indicator in the right-hand Table of Contents
+.sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
+  color: #39729E;
+  border-left: 2px solid #39729E;
+}
+
+div.sourceCode {
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+}

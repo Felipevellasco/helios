@@ -30,8 +30,8 @@ website:
 format:
   html:
     theme:
-      light: [cosmo, style.scss]
-      dark: [darkly, style-dark.scss]
+      light: [cosmo, style-light.scss, style.scss]
+      dark: [darkly, style-dark.scss, style.scss]
     respect-user-color-scheme: true
     toc: true
     toc-depth: 3
