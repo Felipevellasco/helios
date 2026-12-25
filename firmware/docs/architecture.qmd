@@ -61,10 +61,39 @@ flowchart TB
   Application -->|"updateData()"| uart
 ```
 
+O sistema é dividido em três camadas:
+
+- Coleta de dados (*Gatherer*)
+- Lógica de negócio da aplicação (*Mediator*)
+- Interface gráfica (*LocalView* e *RemoteView*)
+
+Cada camada é responsável por apenas uma tarefa:
+
+1. Coleta de dados: apenas coleta os dados requisitados pela camada de
+   aplicação.
+2. Lógica de negócio: conecta as outras duas camadas da aplicação sem saber o
+   seu funcionamento.
+3. Interface gráfica: recebe dados atualizados da aplicação e exibe eles através
+   de um protocolo específico.
+
+Esta arquitetura permite que os sistemas sejam desacoplados entre si e atuem
+como caixas pretas. A camada de aplicação somente tem noção da existência de uma
+API bem definida para enviar os dados necessários da interface gráfica, que
+apenas sabe quais dados ela precisa para representar os dados na tela. A coleta
+de dados, por sua vez, não sabe como processar os dados pedidos pela aplicação.
+
 ## Drivers de Hardware
 
+Aqui descrevemos a forma como os drivers de hardware funcionam tanto para o
+*Gatherer* quanto para o *LocalView*, permitindo que o hardware seja abstraído
+das camadas de processamento sem prejuízo das camadas acima.
+
+### Driver: UART
+
+Abaixo está descrita a arquitetura do driver de comunicação por **UART**.
+
 ```{mermaid}
-%%| label: driver-architecture
+%%| label: driver-architecture-uart
 
 flowchart TB
   subgraph Hardware["Hardware"]
@@ -74,18 +103,14 @@ flowchart TB
     rs485[/"RS485 Converter"/]
     bms2[/"JK BMS 2"/]
     bms3[/"JK BMS 3"/]
-    lcd[/"Display LCD"/]
 
     mux{{"Multiplexador"}}
 
     uart[/"UART Driver"/]
-    spi[/"SPI Driver"/]
 
     uartQueue(("Queue<br>UART"))
-    spiQueue(("Queue<br>SPI"))
 
     uartQueue -->|"Consome"| uart
-    spiQueue -->|"Consome"| spi
     uart <-->|"Seleção de canal<br>Envio de dados"| mux
     mux <--> bms1
     mux <--> bms2
@@ -93,12 +118,6 @@ flowchart TB
     mux <--> rs485
     rs485 <--> epever1
     rs485 <--> epever2
-
-    spi <-->|"Envio de dados"| lcd
-  end
-
-  subgraph view["Interface gráfica"]
-    gui["LocalView"]
   end
 
   subgraph mediator["Mediador"]
@@ -110,9 +129,56 @@ flowchart TB
 
   sEpever -->|"Request"| uartQueue
   sBms -->|"Request"| uartQueue
-  gui -->|"Request"| spiQueue
 
   app -->|"update()"| sEpever
   app -->|"update()"| sBms
 ```
 
+O driver também é responsável por lidar com a multiplexação de canais, já que
+esse é um detalhe de implementação do hardware também.
+
+Como pode ser observado, o único caminho pelo qual os pedidos de comunicação
+podem ser recebidos pelo driver é por meio de uma *Queue*. Esse design permite
+que a comunicação em si seja efetuada por meio de uma thread separada, o que é
+útil para liberar a CPU para outras *tasks* enquanto o hardware executa a
+comunicação.
+
+### Driver: SPI
+
+Abaixo está descrita a arquitetura do driver de **SPI**.
+
+```{mermaid}
+%%| label: driver-architecture-spi
+
+flowchart TB
+  subgraph Hardware["Hardware"]
+    lcd[/"Display LCD"/]
+
+    spi[/"SPI Driver"/]
+
+    spiQueue(("Queue<br>SPI"))
+
+    spiQueue -->|"Consome"| spi
+    spi <-->|"Envio de dados"| lcd
+  end
+
+  subgraph view["Interface gráfica"]
+    gui["LocalView"]
+  end
+
+  subgraph mediator["Mediador"]
+    app["Aplicação"]
+  end
+
+  gui -->|"Request"| spiQueue
+  app -->|"update()"| gui
+```
+
+O driver de SPI segue a mesma estrutura do driver de UART: ele é responsável por
+lidar com a seleção de escravos e também consome as *requests* por meio de uma
+*Queue*.
+
+<!-- Pode ser interessante deixar toda a comunicação atrás de uma única queue ou de um único driver. Isso deve isolar
+completamente o hardware do firmware e permitir que outros tipos de display (e.g. um display OLED por I2C) seja
+conectado na mesma saída e apenas o driver seja reescrito. A desvantagem deste tipo de design é que uma queue e uma
+thread deverá ser mantida por recurso para evitar que uma job de UART bloqueie, também, o SPI ou o I2C. -->
