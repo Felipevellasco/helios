@@ -178,7 +178,42 @@ O driver de SPI segue a mesma estrutura do driver de UART: ele é responsável p
 lidar com a seleção de escravos e também consome as *requests* por meio de uma
 *Queue*.
 
-<!-- Pode ser interessante deixar toda a comunicação atrás de uma única queue ou de um único driver. Isso deve isolar
+<!-- NOTE: Pode ser interessante deixar toda a comunicação atrás de uma única queue ou de um único driver. Isso deve isolar
 completamente o hardware do firmware e permitir que outros tipos de display (e.g. um display OLED por I2C) seja
 conectado na mesma saída e apenas o driver seja reescrito. A desvantagem deste tipo de design é que uma queue e uma
 thread deverá ser mantida por recurso para evitar que uma job de UART bloqueie, também, o SPI ou o I2C. -->
+
+## Interface gráfica
+
+A *Viewport* é o sistema de notificação que acopla as interfaces gráficas
+(*LocalView* e *RemoteView*) ao programa por meio de uma struct que contém os
+dados referentes ao sistema, que são coletados através da camada de *gathering*.
+
+Para permitir que diversas *viewports* sejam conectadas ao mesmo tempo, os dois
+drivers são modelados a partir do mesmo princípio: eles recebem uma struct
+contendo os dados da planta e utilizam essa informação de acordo com o seu
+princípio de funcionamento. Numa interface local, os gráficos serão renderizados
+e enviados diretamente do microcontrolador para a tela, enquanto uma interface
+remota será feita utilizando empacotamento das informações e envio via
+*protobuffers*.
+
+```{mermaid}
+%%| label: architecture-viewport
+
+flowchart TB
+  subgraph remote["RemoteView"]
+  end
+
+  subgraph local["LocalView"]
+  end
+
+  subgraph drivers["Drivers"]
+  end
+```
+
+::: {.callout-note}
+Este diagrama está incompleto de propósito: para testes iniciais, a lista de
+inscritos do `notifier` não terá a sua lógica de negócio implementada. Desta
+forma, será possível iniciar os testes com uma das interfaces sem a necessidade
+de testar e validar se a pattern *observer* está funcionando corretamente.
+:::
